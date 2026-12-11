@@ -16,6 +16,7 @@ import java.io.IOException
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
@@ -81,6 +82,16 @@ abstract class MarkupEngine : ParserEngine {
         }
         // Eventually process body using specific engine.
         processBody(context)
+
+        if (context.type == "post" && config.extractHashtagsFromContent) {
+            val hashtags = HashtagExtractor.extract(context.body)
+            if (hashtags.isNotEmpty()) {
+                val mergedTags = (context.tags + hashtags)
+                    .distinctBy { normalizedTagKey(it, config.sanitizeTag) }
+                context.setTags(mergedTags)
+                sanitizeTags(context)
+            }
+        }
 
         // TODO: post-parsing plugins to hook in here?
         return context.documentModel
@@ -228,6 +239,11 @@ abstract class MarkupEngine : ParserEngine {
 
     private fun getTags(tagsPart: String): List<String>
         = tagsPart.split(",".toRegex()).dropLastWhile { it.isEmpty() }
+
+    private fun normalizedTagKey(tag: String, sanitizeTag: Boolean): String {
+        val sanitized = sanitize(tag).let { if (sanitizeTag) it.replace(" ", "-") else it }
+        return sanitized.lowercase(Locale.ROOT)
+    }
 
     private fun isJson(part: String)
         = part.trim().let { it.startsWith("{") && it.endsWith("}") }

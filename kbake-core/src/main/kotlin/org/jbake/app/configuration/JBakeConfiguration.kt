@@ -165,6 +165,9 @@ interface JBakeConfiguration {
     /** Flag indicating if the tag value should be sanitized. */
     val sanitizeTag: Boolean
 
+    /** Flag indicating if hashtags in rendered post content should be added as tags. */
+    val extractHashtagsFromContent: Boolean
+
     /** Port used when running Jetty server. */
     val serverPort: Int
 

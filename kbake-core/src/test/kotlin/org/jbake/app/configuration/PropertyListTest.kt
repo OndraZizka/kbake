@@ -15,4 +15,8 @@ class PropertyListTest : StringSpec({
         property.key shouldBe "unknown.option"
         property.group shouldBe JBakeProperty.Group.CUSTOM
     }
+
+    "get hashtag extraction property" {
+        PropertyList.getPropertyByKey("tag.extract.hashtags") shouldBe PropertyList.TAG_EXTRACT_HASHTAGS
+    }
 })

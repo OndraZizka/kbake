@@ -294,6 +294,61 @@ class ParserTest : StringSpec({
         map.tags shouldBe listOf("jbake", "java", "tag-with-space")
     }
 
+    "extractHashtagsFromMarkdownPostsByDefault" {
+        val markdownWithHashtags = tempDir.resolve("hashtags.md").apply {
+            writeText(
+                """
+                title=Post with hashtags
+                type=post
+                status=published
+                tags=KBake, manual
+                ${config.headerSeparator}
+                A #KBake post with [#ČeskáPošta](https://example.test/tags/post), C#, and `#inlineCode`.
+                """.trimIndent()
+            )
+        }
+
+        val document = parser.processFile(markdownWithHashtags)!!
+
+        document.tags shouldBe listOf("KBake", "manual", "českápošta")
+    }
+
+    "extractsHashtagsFromHtmlPosts" {
+        val htmlWithHashtags = tempDir.resolve("hashtags.html").apply {
+            writeText(
+                """
+                $validHeader
+                <p>A post about #HtmlContent and C#.</p>
+                <pre><code>#notATag</code></pre>
+                """.trimIndent()
+            )
+        }
+
+        val document = parser.processFile(htmlWithHashtags)!!
+
+        document.tags shouldBe listOf("htmlcontent")
+    }
+
+    "can disable hashtag extraction" {
+        config.setProperty(PropertyList.TAG_EXTRACT_HASHTAGS.key, false)
+        val markdownWithHashtags = tempDir.resolve("hashtags-disabled.md").apply {
+            writeText(
+                """
+                title=Post without extracted hashtags
+                type=post
+                status=published
+                tags=manual
+                ${config.headerSeparator}
+                A post tagged #KBake.
+                """.trimIndent()
+            )
+        }
+
+        val document = parser.processFile(markdownWithHashtags)!!
+
+        document.tags shouldBe listOf("manual")
+    }
+
 
     "parseValidHtmlWithJSONFile" {
         val documentModel = parser.processFile(validHtmlWithJsonFile)!!

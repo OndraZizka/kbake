@@ -306,6 +306,9 @@ class DefaultJBakeConfiguration : JBakeConfiguration {
     override val sanitizeTag: Boolean
         get() = getAsBoolean(PropertyList.TAG_SANITIZE.key)
 
+    override val extractHashtagsFromContent: Boolean
+        get() = compositeConfiguration.getBoolean(PropertyList.TAG_EXTRACT_HASHTAGS.key, true)
+
     override val serverPort: Int
         get() = getAsInt(PropertyList.SERVER_PORT.key, 8080)
 

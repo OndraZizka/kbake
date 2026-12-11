@@ -42,6 +42,7 @@ enum class PropertyList(
     DRAFT_SUFFIX(           "draft.suffix",                "Suffix added to draft content filenames.",                                                                                             JBakeProperty.Group.CONTENT),
     DATA_FILE_DOCTYPE(      "data.file.docType",           "What document type to assign to data files.",                                                                                          JBakeProperty.Group.CONTENT),
     TAG_SANITIZE(           "tag.sanitize",                "Clean up tag names for use in filenames (spaces become hyphens, etc.).",                                                               JBakeProperty.Group.CONTENT),
+    TAG_EXTRACT_HASHTAGS(   "tag.extract.hashtags",        "Whether hashtags in rendered post content are added to the post tags.",                                                                JBakeProperty.Group.CONTENT),
     PAGINATE_INDEX(         "index.paginate",              "Split the index into multiple pages?",                                                                                                 JBakeProperty.Group.CONTENT),
     POSTS_PER_PAGE(         "index.posts_per_page",        "How many posts to show per page when paginating.",                                                                                     JBakeProperty.Group.CONTENT),
 
